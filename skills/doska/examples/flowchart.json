@@ -1,0 +1,22 @@
+{
+  "boardId": "brd_…",
+  "turnId": "trn_…",
+  "baseRevision": 12,
+  "rationale": "The user asked for the sign-in process",
+  "ops": [
+    {"op": "flow.create", "opId": "op-1", "tempId": "tmp_flow", "key": "sign-in", "title": "Signing in: five wrong passwords lock the account", "type": "flowchart", "purpose": "Shows what happens after the user enters a password"},
+    {"op": "node.add", "opId": "op-2", "flowId": "tmp_flow", "tempId": "tmp_start", "kind": "start", "label": "User opens sign-in"},
+    {"op": "node.add", "opId": "op-3", "flowId": "tmp_flow", "tempId": "tmp_enter", "kind": "io", "label": "Enter email and password", "after": "tmp_start"},
+    {"op": "node.add", "opId": "op-4", "flowId": "tmp_flow", "tempId": "tmp_check", "kind": "decision", "label": "Password correct?", "after": "tmp_enter"},
+    {"op": "node.add", "opId": "op-5", "flowId": "tmp_flow", "tempId": "tmp_home", "kind": "end", "label": "Home screen", "near": "tmp_check"},
+    {"op": "node.add", "opId": "op-6", "flowId": "tmp_flow", "tempId": "tmp_tries", "kind": "decision", "label": "Fifth wrong try?", "after": "tmp_check"},
+    {"op": "node.add", "opId": "op-7", "flowId": "tmp_flow", "tempId": "tmp_again", "kind": "end", "label": "Ask to try again", "near": "tmp_tries"},
+    {"op": "node.add", "opId": "op-8", "flowId": "tmp_flow", "tempId": "tmp_lock", "kind": "end", "label": "Account locked", "after": "tmp_tries"},
+    {"op": "edge.add", "opId": "op-9", "flowId": "tmp_flow", "tempId": "tmp_e1", "from": "tmp_start", "to": "tmp_enter", "kind": "sequence"},
+    {"op": "edge.add", "opId": "op-10", "flowId": "tmp_flow", "tempId": "tmp_e2", "from": "tmp_enter", "to": "tmp_check", "kind": "sequence"},
+    {"op": "edge.add", "opId": "op-11", "flowId": "tmp_flow", "tempId": "tmp_e3", "from": "tmp_check", "to": "tmp_home", "kind": "conditional", "label": "yes"},
+    {"op": "edge.add", "opId": "op-12", "flowId": "tmp_flow", "tempId": "tmp_e4", "from": "tmp_check", "to": "tmp_tries", "kind": "conditional", "label": "no"},
+    {"op": "edge.add", "opId": "op-13", "flowId": "tmp_flow", "tempId": "tmp_e5", "from": "tmp_tries", "to": "tmp_again", "kind": "conditional", "label": "no"},
+    {"op": "edge.add", "opId": "op-14", "flowId": "tmp_flow", "tempId": "tmp_e6", "from": "tmp_tries", "to": "tmp_lock", "kind": "conditional", "label": "yes"}
+  ]
+}

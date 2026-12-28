@@ -1,0 +1,12 @@
+{
+  "name": "doska-skill",
+  "owner": { "name": "Begmamatov", "url": "https://github.com/Begmamatov" },
+  "metadata": { "description": "The official skill for Doska boards." },
+  "plugins": [
+    {
+      "name": "doska",
+      "source": "./",
+      "description": "Explain, draw, read and edit on a Doska board."
+    }
+  ]
+}

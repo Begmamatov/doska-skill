@@ -1,0 +1,32 @@
+{
+  "boardId": "brd_…",
+  "turnId": "trn_…",
+  "baseRevision": 12,
+  "key": "no-double-charge",
+  "title": "You never pay twice, because every payment has a key",
+  "subtitle": "What happens when the internet drops and the app sends the payment again",
+  "rows": [
+    {
+      "heading": "The problem",
+      "connect": true,
+      "blocks": [
+        { "kind": "card", "color": "blue", "title": "1. We pay", "body": "The app says: \"charge $50\"." },
+        { "kind": "card", "color": "red", "title": "2. The internet drops", "body": "The money is taken, but the reply never arrives." },
+        { "id": "retry", "kind": "card", "color": "red", "title": "3. We pay again", "body": "The app thinks it failed. Will $100 be taken now?" }
+      ]
+    },
+    {
+      "heading": "The solution",
+      "blocks": [
+        { "id": "key", "kind": "card", "color": "green", "title": "One key per payment", "body": "The key is the payment's passport number. It stays the same on every retry." },
+        { "kind": "code", "title": "On the server", "lang": "ts", "body": "const old = await find(key);\nif (old) return old; // no second charge\nreturn charge(key, 50);" }
+      ]
+    }
+  ],
+  "arrows": [{ "from": "retry", "to": "key", "label": "that's why" }],
+  "summary": {
+    "title": "Same key, one charge",
+    "body": "However many times it is sent, the server returns the first answer."
+  },
+  "rationale": "The user asked why retries don't charge twice"
+}
