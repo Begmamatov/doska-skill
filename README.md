@@ -99,3 +99,7 @@ The assistant writes in the language you use.
 | "Not your turn" | Someone else is drawing. Wait until they finish |
 
 Found a mistake or have an idea? [Open an issue](https://github.com/Begmamatov/doska-skill/issues).
+
+## License
+
+[MIT](LICENSE)

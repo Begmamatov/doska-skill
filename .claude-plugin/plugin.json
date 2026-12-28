@@ -2,6 +2,7 @@
   "name": "doska",
   "description": "Explain things on a Doska board the way a person would at a whiteboard: cards, text, code, images and arrows.",
   "version": "1.0.0",
+  "license": "MIT",
   "author": { "name": "Begmamatov", "url": "https://github.com/Begmamatov" },
   "homepage": "https://github.com/Begmamatov/doska-skill",
   "repository": "https://github.com/Begmamatov/doska-skill",
