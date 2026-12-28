@@ -15,7 +15,9 @@ For a file on disk:
 curl -T picture.png "<uploadUrl>"
 ```
 
-Both ways return a `fileId`. Use it in an `image` block:
+If you can't run commands (in a browser chat, for example), use `url`, `data` or `svg`, or ask the user to add the image to the board themselves.
+
+Every source returns a `fileId`. Use it in an `image` block:
 
 ```json
 { "kind": "image", "fileId": "…", "title": "The red line is the delay" }
